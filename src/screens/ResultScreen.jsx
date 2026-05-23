@@ -15,32 +15,22 @@ const RANK_MSG = {
   3: '3위 달성! 훌륭합니다.',
 };
 
-const TIER_COLORS = {
-  GOLD: '#f0a500',
-  PLATINUM: '#00d4ff',
-};
-
 export default function ResultScreen({ onPlayAgain }) {
   const rankClass = ME.rank === 1 ? 'rank-1' : ME.rank === 2 ? 'rank-2' : ME.rank === 3 ? 'rank-3' : 'rank-other';
 
   return (
     <div className="result-screen">
-      {/* Rank */}
       <div className="result-header">
         <div className="result-label">최종 순위</div>
-        <div className={`result-rank ${rankClass}`}>
-          #{ME.rank}
-        </div>
+        <div className={`result-rank ${rankClass}`}>#{ME.rank}</div>
         <div className="result-message">{RANK_MSG[ME.rank] || `${ME.rank}위로 마쳤습니다.`}</div>
       </div>
 
-      {/* Points */}
       <div className="points-gained">
         <div className="points-label">획득 포인트</div>
         <div className="points-value positive">{ME.pts}</div>
       </div>
 
-      {/* Results table */}
       <div className="result-table-wrap">
         <div className="result-table-title">최종 결과</div>
         <table className="result-table">
@@ -63,16 +53,16 @@ export default function ResultScreen({ onPlayAgain }) {
                     fontSize: 16,
                     fontWeight: 700,
                   }}>
-                    {r.rank <= 3 ? ['🥇','🥈','🥉'][r.rank-1] : `#${r.rank}`}
+                    {r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : `#${r.rank}`}
                   </span>
                 </td>
                 <td>
                   <div className="player-cell">
-                    <div className="lb-avatar" style={{ background: r.color + '33', color: r.color, width:28, height:28, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', fontSize:12, fontWeight:700 }}>
+                    <div className="lb-avatar" style={{ background: r.color + '33', color: r.color, width: 28, height: 28, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700 }}>
                       {r.name[0].toUpperCase()}
                     </div>
                     {r.name}
-                    {r.me && <span style={{ color:'var(--accent-gold)', fontSize:10, marginLeft:6 }}>YOU</span>}
+                    {r.me && <span style={{ color: 'var(--accent-gold)', fontSize: 10, marginLeft: 6 }}>YOU</span>}
                   </div>
                 </td>
                 <td className="solve-time">{r.solveTime}</td>
@@ -84,39 +74,8 @@ export default function ResultScreen({ onPlayAgain }) {
         </table>
       </div>
 
-      {/* Tier change */}
-      <div className="tier-change">
-        <div className="tier-from">
-          <div className="tier-change-label">이전 티어</div>
-          <div className="tier-name-big" style={{ color: TIER_COLORS.GOLD }}>GOLD</div>
-          <div style={{ fontSize: 13, color: 'var(--text-secondary)', fontFamily:'JetBrains Mono, monospace' }}>3,100 pt</div>
-        </div>
-        <div className="tier-arrow">→</div>
-        <div className="tier-to">
-          <div className="tier-change-label">현재 티어</div>
-          <div className="tier-name-big" style={{ color: TIER_COLORS.GOLD }}>GOLD</div>
-          <div style={{ fontSize: 13, color: 'var(--accent-gold)', fontFamily:'JetBrains Mono, monospace' }}>3,280 pt (+180)</div>
-        </div>
-        <div style={{ flex: 1 }}>
-          <div className="tier-bar-wrap">
-            <div className="tier-bar-label">
-              <span>GOLD</span>
-              <span>PLATINUM (5000)</span>
-            </div>
-            <div className="tier-bar-track" style={{ width: '100%' }}>
-              <div className="tier-bar-fill" style={{ width: `${(3280 / 5000) * 100}%` }} />
-            </div>
-            <div style={{ fontSize: 11, color:'var(--text-secondary)', marginTop: 6, fontFamily:'JetBrains Mono, monospace' }}>
-              다음 티어까지 1,720 pt
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Actions */}
       <div className="result-actions">
         <button className="btn-again" onClick={onPlayAgain}>다시 매칭</button>
-        <button className="btn-replay">리플레이 보기</button>
       </div>
     </div>
   );
