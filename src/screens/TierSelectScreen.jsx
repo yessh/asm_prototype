@@ -27,7 +27,7 @@ function getProgressInTier(pts, tier) {
   return ((pts - tier.min) / (tier.max - tier.min)) * 100;
 }
 
-export default function TierSelectScreen({ onPractice, onRanked, onBack }) {
+export default function TierSelectScreen({ onPractice, onRanked, onTournament, onBack }) {
   const myTierIdx = getTierIndex(MY_POINTS);
   const myTier = TIERS[myTierIdx];
   const progressInTier = getProgressInTier(MY_POINTS, myTier);
@@ -128,6 +128,11 @@ export default function TierSelectScreen({ onPractice, onRanked, onBack }) {
               <span className="btn-mode-icon">🏆</span>
               <span className="btn-mode-label">경쟁전</span>
               <span className="btn-mode-desc">랭크 포인트 획득</span>
+            </button>
+            <button className="btn-mode btn-tournament" onClick={onTournament}>
+              <span className="btn-mode-icon">🎯</span>
+              <span className="btn-mode-label">대회</span>
+              <span className="btn-mode-desc">오늘의 토너먼트</span>
             </button>
           </div>
           <button className="btn-tier-back" onClick={onBack}>

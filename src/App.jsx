@@ -6,6 +6,7 @@ import PracticeScreen from './screens/PracticeScreen';
 import QueueScreen from './screens/QueueScreen';
 import MatchScreen from './screens/MatchScreen';
 import ResultScreen from './screens/ResultScreen';
+import TournamentScreen from './screens/TournamentScreen';
 
 export default function App() {
   const [screen, setScreen] = useState('main');
@@ -33,8 +34,12 @@ export default function App() {
         <TierSelectScreen
           onPractice={() => setScreen('practice')}
           onRanked={() => setScreen('queue')}
+          onTournament={() => setScreen('tournament')}
           onBack={() => setScreen('main')}
         />
+      )}
+      {screen === 'tournament' && (
+        <TournamentScreen onBack={() => setScreen('tierSelect')} />
       )}
       {screen === 'practice' && (
         <PracticeScreen
