@@ -3,6 +3,45 @@
 /* ===== LAYOUT ===== */
 .app { width: 100%; min-height: 100vh; }
 
+/* ===== PROTOTYPE BANNER ===== */
+.prototype-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 20px;
+  background: linear-gradient(90deg, rgba(240, 165, 0, 0.12), rgba(240, 165, 0, 0.18), rgba(240, 165, 0, 0.12));
+  border-bottom: 1px solid rgba(240, 165, 0, 0.35);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+  text-align: center;
+  position: relative;
+  z-index: 101;
+  flex-wrap: wrap;
+}
+
+.prototype-banner-tag {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 3px 8px;
+  background: var(--accent-gold);
+  color: #000;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.prototype-banner-text {
+  color: var(--text-secondary);
+}
+
+.prototype-banner-text b {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
 /* ===== NAV ===== */
 .nav {
   display: flex;

@@ -13,6 +13,12 @@ export default function App() {
 
   return (
     <div className="app">
+      <div className="prototype-banner">
+        <span className="prototype-banner-tag">PROTOTYPE</span>
+        <span className="prototype-banner-text">
+          이 사이트는 실제 서비스가 아닌 <b>기획 시안</b>입니다. 모든 데이터와 기능은 데모용으로 동작하지 않습니다.
+        </span>
+      </div>
       <nav className="nav">
         <div className="nav-logo" onClick={() => setScreen('main')} style={{ cursor: 'pointer' }}>
           CODE<span>ARENA</span>
