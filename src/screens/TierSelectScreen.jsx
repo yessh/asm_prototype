@@ -46,56 +46,54 @@ export default function TierSelectScreen({ onPractice, onRanked, onTournament, o
         <h2 className="tier-select-title">내 티어 확인</h2>
         <p className="tier-select-sub">현재 랭크 포인트를 기반으로 매칭됩니다.</p>
 
-        {/* Tier bar */}
-        <div className="tier-bar-wrap">
-          {TIERS.map((tier, i) => {
-            const isMe = i === myTierIdx;
-            const isPast = i < myTierIdx;
-            return (
-              <div key={tier.key} className={`tier-segment ${isMe ? 'tier-segment-me' : ''} ${isPast ? 'tier-segment-past' : ''}`}>
-                <div
-                  className="tier-segment-fill"
-                  style={{
-                    background: isPast
-                      ? `linear-gradient(135deg, ${tier.color}88, ${tier.color}44)`
-                      : isMe
-                      ? `linear-gradient(135deg, ${tier.color}, ${tier.color}99)`
-                      : 'rgba(255,255,255,0.04)',
-                    borderColor: isMe ? tier.color : isPast ? `${tier.color}55` : 'rgba(255,255,255,0.08)',
-                    boxShadow: isMe ? `0 0 24px ${tier.glow}` : 'none',
-                  }}
-                >
-                  {/* Inner progress bar for current tier */}
+        {/* Tier bar - progress style */}
+        <div className="tier-progress-wrap">
+          <div className="tier-progress-track">
+            {TIERS.map((tier, i) => {
+              const isPast = i < myTierIdx;
+              const isMe = i === myTierIdx;
+              const fillPct = isPast ? 100 : isMe ? progressInTier : 0;
+              return (
+                <div key={tier.key} className="tier-prog-seg">
+                  <div className="tier-prog-bg" style={{ background: `${tier.color}18` }} />
+                  <div
+                    className="tier-prog-fill"
+                    style={{
+                      width: `${fillPct}%`,
+                      background: tier.color,
+                      opacity: isPast ? 0.55 : 1,
+                      boxShadow: isMe ? `0 0 8px ${tier.glow}` : 'none',
+                    }}
+                  />
                   {isMe && (
-                    <div
-                      className="tier-inner-progress"
-                      style={{
-                        width: `${progressInTier}%`,
-                        background: `linear-gradient(90deg, ${tier.color}44, ${tier.color}88)`,
-                      }}
-                    />
-                  )}
-
-                  <div className="tier-segment-label" style={{ color: isMe ? tier.color : isPast ? `${tier.color}99` : 'rgba(255,255,255,0.25)' }}>
-                    <span className="tier-seg-name">{tier.label}</span>
-                    <span className="tier-seg-range">{tier.min.toLocaleString()}–{tier.max.toLocaleString()}</span>
-                  </div>
-
-                  {/* My marker */}
-                  {isMe && (
-                    <div className="tier-me-marker" style={{ borderColor: tier.color, boxShadow: `0 0 12px ${tier.glow}` }}>
-                      <span style={{ color: tier.color }}>ME</span>
+                    <div className="tier-prog-pin" style={{ left: `${progressInTier}%` }}>
+                      <div className="tier-prog-pin-dot" style={{ background: tier.color, boxShadow: `0 0 10px ${tier.glow}` }} />
+                      <div className="tier-prog-pin-label" style={{ color: tier.color }}>
+                        {MY_POINTS.toLocaleString()} pt
+                      </div>
                     </div>
                   )}
                 </div>
+              );
+            })}
+          </div>
 
-                {/* Connector arrow between segments */}
-                {i < TIERS.length - 1 && (
-                  <div className="tier-connector" style={{ color: isPast ? TIERS[i].color : 'rgba(255,255,255,0.12)' }}>›</div>
-                )}
-              </div>
-            );
-          })}
+          <div className="tier-prog-labels">
+            {TIERS.map((tier, i) => {
+              const isPast = i < myTierIdx;
+              const isMe = i === myTierIdx;
+              return (
+                <div key={tier.key} className="tier-prog-label">
+                  <span className="tier-prog-name" style={{
+                    color: isMe ? tier.color : isPast ? `${tier.color}77` : 'rgba(255,255,255,0.2)',
+                    fontWeight: isMe ? 700 : 400,
+                  }}>
+                    {tier.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* My stat summary */}
