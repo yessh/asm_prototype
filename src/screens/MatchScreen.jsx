@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 
 const TOTAL_SECONDS = 30 * 60;
 
@@ -24,6 +24,7 @@ const PLAYERS = [
   { name: 'runtime_err', color: '#ff3366', status: 'waiting' },
 ];
 
+
 const DEFAULT_CODE = `def two_sum(nums, target):
     seen = {}
     for i, n in enumerate(nums):
@@ -32,22 +33,51 @@ const DEFAULT_CODE = `def two_sum(nums, target):
         seen[n] = i
 `;
 
-const TC_STATES = ['idle', 'idle', 'idle'];
-
 export default function MatchScreen({ onSubmit }) {
   const [elapsed, setElapsed] = useState(0);
   const [code, setCode] = useState(DEFAULT_CODE);
-  const [lang, setLang] = useState('python');
-  const [tcStates, setTcStates] = useState(TC_STATES);
+  const [tcStates, setTcStates] = useState(['idle', 'idle', 'idle']);
   const [players, setPlayers] = useState(PLAYERS);
   const [submitted, setSubmitted] = useState(false);
+  const [problemWidth, setProblemWidth] = useState(480);
+  const isDragging = useRef(false);
+  const dragStartX = useRef(0);
+  const dragStartWidth = useRef(0);
+
+  const onDividerMouseDown = useCallback((e) => {
+    isDragging.current = true;
+    dragStartX.current = e.clientX;
+    dragStartWidth.current = problemWidth;
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  }, [problemWidth]);
+
+  useEffect(() => {
+    const onMouseMove = (e) => {
+      if (!isDragging.current) return;
+      const delta = e.clientX - dragStartX.current;
+      const next = Math.min(Math.max(dragStartWidth.current + delta, 280), window.innerWidth - 360);
+      setProblemWidth(next);
+    };
+    const onMouseUp = () => {
+      if (!isDragging.current) return;
+      isDragging.current = false;
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    };
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+  }, []);
 
   useEffect(() => {
     const t = setInterval(() => setElapsed(e => e + 1), 1000);
     return () => clearInterval(t);
   }, []);
 
-  // auto-solve another player after 90s
   useEffect(() => {
     const t = setTimeout(() => {
       setPlayers(prev =>
@@ -82,7 +112,6 @@ export default function MatchScreen({ onSubmit }) {
 
   return (
     <div className="match-screen">
-      {/* Timer bar */}
       <div className="match-timer-bar">
         <span className="timer-label">남은 시간</span>
         <span className={`timer-value${urgent ? ' urgent' : ''}`}>{fmt(elapsed)}</span>
@@ -94,8 +123,8 @@ export default function MatchScreen({ onSubmit }) {
         </span>
       </div>
 
-      {/* Problem */}
-      <div className="match-problem">
+      <div className="match-content">
+      <div className="match-problem" style={{ width: problemWidth, minWidth: 280, flexShrink: 0 }}>
         <div className="problem-panel">
           <div className="problem-header">
             <div className="problem-title-wrap">
@@ -141,17 +170,12 @@ export default function MatchScreen({ onSubmit }) {
         </div>
       </div>
 
-      {/* Right panel: editor + live scores */}
+      <div className="panel-divider" onMouseDown={onDividerMouseDown}>
+        <div className="panel-divider-handle" />
+      </div>
+
       <div className="match-right">
         <div className="right-panel">
-          <div className="lang-bar">
-            {['python', 'java', 'cpp', 'js'].map(l => (
-              <button key={l} className={`lang-btn${lang === l ? ' active' : ''}`} onClick={() => setLang(l)}>
-                {l}
-              </button>
-            ))}
-          </div>
-
           <div className="code-editor-wrap">
             <textarea
               className="code-editor"
@@ -177,7 +201,6 @@ export default function MatchScreen({ onSubmit }) {
             </button>
           </div>
 
-          {/* Live ranking */}
           <div className="live-scores">
             <div className="live-title">
               <span className="live-dot" />
@@ -194,7 +217,10 @@ export default function MatchScreen({ onSubmit }) {
                   <div className="live-avatar" style={{ background: p.color + '33', color: p.color }}>
                     {p.name[0].toUpperCase()}
                   </div>
-                  <span className="live-name">{p.name}{p.me && <span style={{ color: 'var(--accent-gold)', fontSize: 10, marginLeft: 6 }}>YOU</span>}</span>
+                  <span className="live-name">
+                    {p.name}
+                    {p.me && <span style={{ color: 'var(--accent-gold)', fontSize: 10, marginLeft: 6 }}>YOU</span>}
+                  </span>
                   <span className={`live-status status-${p.status}`}>
                     {p.status === 'solved' ? `✓ ${p.solvedAt}` : p.status === 'coding' ? '코딩 중' : '대기'}
                   </span>
@@ -202,6 +228,8 @@ export default function MatchScreen({ onSubmit }) {
               ))}
           </div>
         </div>
+      </div>
+
       </div>
     </div>
   );
