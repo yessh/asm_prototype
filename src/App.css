@@ -119,12 +119,12 @@
 
 .hero-eyebrow {
   font-family: 'Orbitron', sans-serif;
-  font-size: 11px;
-  letter-spacing: 4px;
+  font-size: 10px;
+  letter-spacing: 6px;
   color: var(--accent-blue);
   text-transform: uppercase;
-  margin-bottom: 24px;
-  opacity: 0.8;
+  margin: 0;
+  opacity: 0.6;
 }
 
 .hero-title {
@@ -161,6 +161,7 @@
 .mode-buttons {
   display: flex;
   gap: 16px;
+  width: 100%;
 }
 
 .btn-mode {
@@ -168,15 +169,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 24px 48px;
+  gap: 10px;
+  padding: 96px 32px;
   background: transparent;
   border: 2px solid;
   cursor: pointer;
   clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
   transition: all 0.2s;
   overflow: hidden;
-  min-width: 180px;
+  flex: 1;
 }
 
 .btn-mode::before {
@@ -191,14 +192,14 @@
 .btn-mode:hover::before { transform: translateX(0); }
 
 .btn-mode-icon {
-  font-size: 24px;
+  font-size: 32px;
   position: relative;
   z-index: 1;
 }
 
 .btn-mode-label {
   font-family: 'Orbitron', sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -208,8 +209,8 @@
 
 .btn-mode-desc {
   font-size: 11px;
-  letter-spacing: 1px;
-  opacity: 0.7;
+  letter-spacing: 1.5px;
+  opacity: 0.55;
   position: relative;
   z-index: 1;
 }
@@ -319,17 +320,79 @@
 }
 
 .tier-friends-panel {
-  width: 240px;
+  width: 300px;
   flex-shrink: 0;
   background: rgba(6,11,24,0.7);
   border: 1px solid rgba(0,212,255,0.12);
   border-radius: 8px;
-  padding: 16px 14px;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
   backdrop-filter: blur(8px);
   align-self: stretch;
+  min-height: 0;
+}
+
+.friends-scroll {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,212,255,0.15) transparent;
+}
+
+.friends-scroll::-webkit-scrollbar { width: 3px; }
+.friends-scroll::-webkit-scrollbar-track { background: transparent; }
+.friends-scroll::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 2px; }
+
+.friends-tier-summary {
+  border-top: 1px solid rgba(0,212,255,0.1);
+  margin-top: 14px;
+  padding-top: 14px;
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fts-box {
+  flex: 1;
+  padding: 28px 12px;
+  background: linear-gradient(160deg, rgba(0,212,255,0.07) 0%, rgba(6,11,24,0.6) 100%);
+  border: 1px solid rgba(0,212,255,0.18);
+  border-top: 2px solid rgba(0,212,255,0.35);
+  border-radius: 4px;
+  text-align: center;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fts-box:hover {
+  border-color: rgba(0,212,255,0.35);
+  box-shadow: 0 0 18px rgba(0,212,255,0.08);
+}
+
+.fts-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.fts-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .tier-select-page::before {
@@ -347,7 +410,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
+  gap: 20px;
   width: 100%;
   flex: 1;
   min-width: 0;
@@ -365,9 +428,11 @@
 }
 
 .tier-select-sub {
-  font-size: 15px;
+  font-size: 13px;
   color: var(--text-secondary);
   margin: 0;
+  opacity: 0.55;
+  letter-spacing: 0.5px;
 }
 
 /* Tier progress bar */
@@ -380,23 +445,23 @@
 
 .tier-progress-track {
   display: flex;
-  height: 8px;
-  border-radius: 4px;
+  height: 12px;
+  border-radius: 6px;
   overflow: visible;
-  gap: 2px;
+  gap: 3px;
 }
 
 .tier-prog-seg {
   flex: 1;
   position: relative;
-  border-radius: 3px;
+  border-radius: 4px;
   overflow: visible;
 }
 
 .tier-prog-bg {
   position: absolute;
   inset: 0;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .tier-prog-fill {
@@ -405,7 +470,7 @@
   left: 0;
   height: 100%;
   width: 0%;
-  border-radius: 3px;
+  border-radius: 4px;
   transition: width 0.9s ease;
 }
 
@@ -416,15 +481,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   z-index: 10;
 }
 
 .tier-prog-pin-dot {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  border: 2px solid var(--bg-dark, #0a0a0f);
+  border: 2.5px solid var(--bg-dark, #0a0a0f);
   margin-top: -2px;
   flex-shrink: 0;
 }
@@ -434,10 +499,11 @@
   font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
-  background: rgba(0,0,0,0.6);
-  padding: 2px 6px;
+  background: rgba(0,0,0,0.75);
+  padding: 3px 8px;
   border-radius: 3px;
-  margin-top: 4px;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
 }
 
 .tier-prog-labels {
@@ -453,7 +519,7 @@
 
 .tier-prog-name {
   font-family: 'Orbitron', sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.5px;
   transition: color 0.3s;
 }
@@ -494,7 +560,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
+  width: 100%;
 }
 
 .btn-tier-back {
@@ -1402,13 +1469,13 @@
 .friend-row-offline { opacity: 0.55; }
 
 .friend-avatar {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -1419,7 +1486,7 @@
 }
 
 .friend-name {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
@@ -1428,8 +1495,8 @@
 }
 
 .friend-status-text {
-  font-size: 10px;
-  margin-top: 1px;
+  font-size: 11px;
+  margin-top: 2px;
 }
 
 .fst-online { color: var(--accent-green); }

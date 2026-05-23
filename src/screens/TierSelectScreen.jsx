@@ -42,9 +42,8 @@ export default function TierSelectScreen({ onPractice, onRanked, onTournament, o
 
       <div className="tier-select-layout">
       <div className="tier-select-inner">
-        <p className="hero-eyebrow">competitive programming · tier progression</p>
-        <h2 className="tier-select-title">내 티어 확인</h2>
-        <p className="tier-select-sub">현재 랭크 포인트를 기반으로 매칭됩니다.</p>
+        <p className="hero-eyebrow">RANK PROGRESSION</p>
+        <p className="tier-select-sub">현재 랭크 포인트를 기반으로 매칭됩니다</p>
 
         {/* Tier bar - progress style */}
         <div className="tier-progress-wrap">
@@ -96,24 +95,6 @@ export default function TierSelectScreen({ onPractice, onRanked, onTournament, o
           </div>
         </div>
 
-        {/* My stat summary */}
-        <div className="tier-stat-row">
-          <div className="tier-stat-box">
-            <div className="tier-stat-label">현재 포인트</div>
-            <div className="tier-stat-value" style={{ color: myTier.color }}>{MY_POINTS.toLocaleString()} pt</div>
-          </div>
-          <div className="tier-stat-box">
-            <div className="tier-stat-label">현재 티어</div>
-            <div className="tier-stat-value" style={{ color: myTier.color }}>{myTier.label.toUpperCase()}</div>
-          </div>
-          <div className="tier-stat-box">
-            <div className="tier-stat-label">다음 티어까지</div>
-            <div className="tier-stat-value" style={{ color: 'var(--accent-blue)' }}>
-              {myTierIdx < TIERS.length - 1 ? `${(TIERS[myTierIdx + 1].min - MY_POINTS).toLocaleString()} pt` : 'MAX'}
-            </div>
-          </div>
-        </div>
-
         {/* CTA */}
         <div className="tier-cta">
           <div className="mode-buttons">
@@ -146,38 +127,57 @@ export default function TierSelectScreen({ onPractice, onRanked, onTournament, o
           <span className="friends-online-count">{onlineFriends.length} online</span>
         </div>
 
-        <div className="friends-section-label">온라인</div>
-        {onlineFriends.map(f => (
-          <div key={f.name} className="friend-row">
-            <div className="friend-avatar" style={{ background: f.color + '22', color: f.color }}>
-              {f.name[0].toUpperCase()}
-            </div>
-            <div className="friend-info">
-              <div className="friend-name">{f.name}</div>
-              <div className={`friend-status-text fst-${f.status}`}>
-                {f.status === 'in-game' ? '게임 중' : '온라인'}
+        <div className="friends-scroll">
+          <div className="friends-section-label">온라인</div>
+          {onlineFriends.map(f => (
+            <div key={f.name} className="friend-row">
+              <div className="friend-avatar" style={{ background: f.color + '22', color: f.color }}>
+                {f.name[0].toUpperCase()}
               </div>
+              <div className="friend-info">
+                <div className="friend-name">{f.name}</div>
+                <div className={`friend-status-text fst-${f.status}`}>
+                  {f.status === 'in-game' ? '게임 중' : '온라인'}
+                </div>
+              </div>
+              <span className="friend-tier-badge">{f.tier}</span>
+              {f.status === 'online' && (
+                <button className="btn-invite">초대</button>
+              )}
             </div>
-            <span className="friend-tier-badge">{f.tier}</span>
-            {f.status === 'online' && (
-              <button className="btn-invite">초대</button>
-            )}
-          </div>
-        ))}
+          ))}
 
-        <div className="friends-section-label" style={{ marginTop: 16 }}>오프라인</div>
-        {offlineFriends.map(f => (
-          <div key={f.name} className="friend-row friend-row-offline">
-            <div className="friend-avatar" style={{ background: '#ffffff0a', color: 'var(--text-dim)' }}>
-              {f.name[0].toUpperCase()}
+          <div className="friends-section-label" style={{ marginTop: 12 }}>오프라인</div>
+          {offlineFriends.map(f => (
+            <div key={f.name} className="friend-row friend-row-offline">
+              <div className="friend-avatar" style={{ background: '#ffffff0a', color: 'var(--text-dim)' }}>
+                {f.name[0].toUpperCase()}
+              </div>
+              <div className="friend-info">
+                <div className="friend-name" style={{ color: 'var(--text-dim)' }}>{f.name}</div>
+                <div className="friend-status-text fst-offline">오프라인</div>
+              </div>
+              <span className="friend-tier-badge" style={{ opacity: 0.4 }}>{f.tier}</span>
             </div>
-            <div className="friend-info">
-              <div className="friend-name" style={{ color: 'var(--text-dim)' }}>{f.name}</div>
-              <div className="friend-status-text fst-offline">오프라인</div>
-            </div>
-            <span className="friend-tier-badge" style={{ opacity: 0.4 }}>{f.tier}</span>
+          ))}
+        </div>
+
+        <div className="friends-tier-summary">
+          <div className="fts-box">
+            <div className="fts-label">포인트</div>
+            <div className="fts-value" style={{ color: myTier.color }}>{MY_POINTS.toLocaleString()}</div>
           </div>
-        ))}
+          <div className="fts-box">
+            <div className="fts-label">티어</div>
+            <div className="fts-value" style={{ color: myTier.color }}>{myTier.label}</div>
+          </div>
+          <div className="fts-box">
+            <div className="fts-label">다음</div>
+            <div className="fts-value" style={{ color: 'var(--accent-blue)' }}>
+              {myTierIdx < TIERS.length - 1 ? `${(TIERS[myTierIdx + 1].min - MY_POINTS).toLocaleString()}` : 'MAX'}
+            </div>
+          </div>
+        </div>
       </div>
       </div>
     </div>
